@@ -28,6 +28,15 @@ jobs:
       - name: Dependencies installeren
         run: pip install -r requirements.txt
 
+      - name: stijlcontrole
+        run: ruff check .
+
+      - name: testen
+        run: pytest
+
+      - name: Image bouwen
+        run: docker build -f Dockerfile.github -t telko-api:${{ github.sha }} .
+
       # TODO 3 (labo 10): drie stappen, elk met een `name:` en een `run:`.
       #   - de stijlcontrole, zoals je ze lokaal draait sinds labo 5
       #   - de tests

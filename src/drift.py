@@ -38,7 +38,7 @@ def psi(referentie: np.ndarray, huidig: np.ndarray) -> float:
     h = np.clip(huidig, EPS, None)
     # TODO 2 (labo 10): de formule hierboven, in één regel numpy.
     #   r en h zijn arrays: (h - r) en h / r werken per klasse. np.log en np.sum bestaan.
-    return 0.0
+    return float(np.sum((h-r) * np.log(h/r)))
 
 
 def aandelen(referentie: pd.Series, huidig: pd.Series, n_klassen: int = 10):
